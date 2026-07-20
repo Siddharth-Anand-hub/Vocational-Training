@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>History</h2>
+{% for r in reports %}
+<div class="card">
+    
+    <p><strong>Resume Preview:</strong></p>
+    <p>{{ r.resume}}</p>
+
+    <hr>
+    <h3>Skills</h3>
+    <ul>
+        {% for s in r.skills %}
+        <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+    <h3>Missing Skills</h3>
+    <ul>
+        {% for s in r.missing_skills %}
+        <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+    <h3>Roadmap</h3>
+    <ul>
+        {% for step in r.roadmap %}
+        <li>{{ step }}</li>
+        {% endfor %}
+    </ul>
+    <h3>Interview Questions</h3>
+    <ul>
+        {% for q in r.interview_questions %}
+        <li>{{ q }}</li>
+        {% endfor %}
+    </ul>    
+
+</div>
+{% endfor %}
+{% endblock %}  
